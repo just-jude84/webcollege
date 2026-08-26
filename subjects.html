@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Subjects – ExamMaster Nigeria</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        /* ---------- RESET & BASE (consistent with tutor.html) ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ---------- UTILITY ---------- */
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: #0a7e3f;
+            color: #fff;
+        }
+        .btn-primary:hover {
+            background: #086330;
+            transform: scale(1.02);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #0a7e3f;
+            border: 2px solid #0a7e3f;
+        }
+        .btn-outline:hover {
+            background: #0a7e3f;
+            color: #fff;
+        }
+
+        .btn-small {
+            padding: 6px 18px;
+            font-size: 0.85rem;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #0a3a1e;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: #475569;
+            margin-bottom: 2rem;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .badge {
+            background: #f5b042;
+            color: #0a3a1e;
+            padding: 2px 14px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ---------- HEADER (mirror tutor) ---------- */
+        header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #0a7e3f;
+        }
+        .logo span {
+            color: #f5b042;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        nav a:hover {
+            color: #0a7e3f;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        .nav-actions .btn {
+            padding: 8px 20px;
+            font-size: 0.9rem;
+        }
+
+        /* ---------- SUBJECTS HERO ---------- */
+        .subjects-hero {
+            padding: 50px 0 30px;
+            background: linear-gradient(135deg, #e6f7ec 0%, #f0faf4 100%);
+            border-bottom: 1px solid #d4e6db;
+        }
+
+        .subjects-hero h1 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            color: #0a3a1e;
+        }
+        .subjects-hero h1 .highlight {
+            color: #f5b042;
+        }
+
+        /* ---------- FILTER / CATEGORY TABS ---------- */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin: 30px 0 20px;
+        }
+
+        .filter-btn {
+            background: #fff;
+            border: 2px solid #e2e8f0;
+            padding: 8px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #1e293b;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .filter-btn:hover {
+            border-color: #0a7e3f;
+            background: #f0faf4;
+        }
+        .filter-btn.active {
+            background: #0a7e3f;
+            border-color: #0a7e3f;
+            color: #fff;
+        }
+
+        /* ---------- SUBJECT GRID (enhanced) ---------- */
+        .subjects-grid-section {
+            padding: 40px 0 70px;
+        }
+
+        .subject-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 28px;
+            margin-top: 20px;
+        }
+
+        .subject-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 28px 20px 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            border: 1px solid #e9f0eb;
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .subject-card:hover {
+            transform: translateY(-6px);
+            border-color: #0a7e3f;
+            box-shadow: 0 16px 32px rgba(10, 126, 63, 0.08);
+        }
+
+        .subject-card .card-icon {
+            font-size: 2.6rem;
+            color: #0a7e3f;
+            margin-bottom: 12px;
+        }
+
+        .subject-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #0a3a1e;
+            margin-bottom: 6px;
+        }
+
+        .subject-card .exam-tag {
+            display: inline-block;
+            background: #e6f7ec;
+            color: #0a7e3f;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 2px 12px;
+            border-radius: 20px;
+            margin: 6px 0 10px;
+            letter-spacing: 0.3px;
+        }
+
+        .subject-card .description {
+            color: #475569;
+            font-size: 0.95rem;
+            margin: 8px 0 14px;
+            flex: 1;
+        }
+
+        .subject-card .topics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 10px 0 16px;
+        }
+        .subject-card .topics span {
+            background: #f1f5f9;
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            color: #334155;
+        }
+
+        .subject-card .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+            border-top: 1px solid #edf2f0;
+            padding-top: 16px;
+        }
+
+        .subject-card .card-footer .lessons {
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+        .subject-card .card-footer .lessons i {
+            margin-right: 4px;
+            color: #0a7e3f;
+        }
+
+        /* ---------- CTA (same as tutor) ---------- */
+        .cta {
+            padding: 60px 0;
+            background: #0a3a1e;
+            color: #fff;
+            text-align: center;
+        }
+        .cta h2 {
+            font-size: 2.2rem;
+            margin-bottom: 12px;
+        }
+        .cta p {
+            font-size: 1.1rem;
+            margin-bottom: 28px;
+            opacity: 0.85;
+        }
+        .cta .btn {
+            background: #f5b042;
+            color: #0a3a1e;
+        }
+        .cta .btn:hover {
+            background: #e69c2e;
+        }
+
+        /* ---------- FOOTER (mirror tutor) ---------- */
+        footer {
+            background: #0f281a;
+            color: #bdd3c4;
+            padding: 40px 0 24px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-grid h4 {
+            color: #fff;
+            font-size: 1.1rem;
+            margin-bottom: 16px;
+        }
+
+        .footer-grid ul {
+            list-style: none;
+        }
+        .footer-grid ul li {
+            margin-bottom: 8px;
+        }
+        .footer-grid ul li a:hover {
+            color: #f5b042;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #1f3d2a;
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 0.9rem;
+        }
+
+        .social i {
+            font-size: 1.3rem;
+            margin-left: 16px;
+            color: #bdd3c4;
+            transition: color 0.2s;
+        }
+        .social i:hover {
+            color: #f5b042;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 768px) {
+            .header-inner {
+                flex-direction: column;
+                gap: 12px;
+            }
+            nav {
+                flex-direction: column;
+                gap: 12px;
+                width: 100%;
+            }
+            .nav-actions {
+                width: 100%;
+                justify-content: center;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .subjects-hero h1 {
+                font-size: 2rem;
+            }
+            .subject-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .subject-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .filter-bar {
+                gap: 8px;
+            }
+            .filter-btn {
+                padding: 6px 16px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER (same as tutor.html) ===== -->
+    <header>
+        <div class="container header-inner">
+            <div class="logo">WEB<span>COLLEGE</span></div>
+            <nav>
+                <a href="tutor.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="#">Subjects</a>
+                <a href="timetable.html">Time Table</a>
+                <a href="#">Contact</a>
+                <div class="nav-actions">
+                    <a href="#" class="btn btn-outline btn-small">Reach Out</a>
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLScQr3t_l8x0pJWl6Wtemb9BJ8zbQEWKirBtoXMJiSKClm-r_Q/viewform?usp=publish-editor" class="btn btn-primary btn-small">Sign Up</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== SUBJECTS HERO ===== -->
+    <section class="subjects-hero">
+        <div class="container text-center">
+            <h1>Explore <span class="highlight">Nigerian College</span> Subjects</h1>
+            <p class="section-subtitle" style="max-width:700px; margin: 12px auto 0;">
+                WAEC · NECO · UTME — complete syllabus coverage with expert video lessons, past questions, and mock exams.
+            </p>
+        </div>
+    </section>
+
+    <!-- ===== FILTER TABS (interactive UI) ===== -->
+    <div class="container">
+        <div class="filter-bar">
+            <button class="filter-btn active" data-filter="all">All Subjects</button>
+            <button class="filter-btn" data-filter="science">Sciences</button>
+            <button class="filter-btn" data-filter="arts">Arts &amp; Humanities</button>
+            <button class="filter-btn" data-filter="commercial">Commercial</button>
+            <button class="filter-btn" data-filter="general">General</button>
+        </div>
+    </div>
+
+    <!-- ===== SUBJECT GRID ===== -->
+    <section class="subjects-grid-section">
+        <div class="container">
+            <div class="subject-grid" id="subjectGrid">
+
+                <!-- SCIENCE subjects -->
+                <div class="subject-card" data-category="science">
+                    <div class="card-icon"><i class="fas fa-calculator"></i></div>
+                    <h3>Mathematics</h3>
+                    <span class="exam-tag">WAEC · NECO · UTME</span>
+                    <p class="description">Algebra, calculus, statistics, geometry &amp; trigonometry. Core for all science &amp; commercial students.</p>
+                    <div class="topics">
+                        <span>Algebra</span><span>Calculus</span><span>Statistics</span>
+                    </div>
+                    <div class="card-footer">
+                        <span class="lessons"><i class="fas fa-video"></i> 48 lessons</span>
+                        <a href="#" class="btn btn-primary btn-small">Start</a>
+                    </div>
+                </div>
+
+                <div class="subject-card" data-category="science">
+                    <div class="card-icon"><i class="fas fa-flask"></i></div>
+                    <h3>Chemistry</h3>
+                    <span class="exam-tag">WAEC · NECO · UTME</span>
+                    <p class="description">Organic, inorganic, physical chemistry &amp; practicals. Essential for medicine, engineering &amp; pure sciences.</p>
+                    <div class="topics">
+                        <span>Organic</span><span>Inorganic</span><span>Thermodynamics</span>
+                    </div>
+                    <div class="card-footer">
+                        <span class="lessons"><i class="fas fa-video"></i> 42 lessons</span>
+                        <a href="#" class="btn btn-primary btn-small">Start</a>
+                    </div>
+                </div>
+
+                <div class="subject-card" data-category="science">
+                    <div class="card-icon"><i class="fas fa-atom"></i></div>
+                    <h3>Physics</h3>
+                    <span class="exam-tag">WAEC · NECO · UTME</span>
+                    <p class="description">Mechanics, waves, optics, electricity, magnetism &amp; modern physics. Builds analytical &amp; problem-solving skills.</p>
+                    <div class="topics">
+                        <span>Mechanics</span><span>Waves</span><span>Electricity</span>
+                    </div>
+                    <div class="card-footer">
+                        <span class="lessons"><i class="fas fa-video"></i> 45 lessons</span>
+                        <a href="#" class="btn btn-primary btn-small">Start</a>
+                    </div>
+                </div>
+
+                <div class="subject-card" data-category="science">
+                    <div class="card-icon"><i class="fas fa-dna"></i></div>
+                    <h3>Biology</h3>
+                    <span class="exam-tag">WAEC · NECO · UTME</span>
+                    <p class="description">Cell biology, genetics, ecology, human physiology &amp; evolution. Perfect for medical &amp; life science aspirants.</p>
+                    <div class="topics">
+                        <span>Genetics</span><span>Ecology</span><span>Physiology</span>
+                    </div>
+                    <div class="card-footer">
+                        <span class="lessons"><i class="fas fa-video"></i> 40 lessons</span>
+                        <a href="#" class="btn btn-primary btn-small">Start</a>
+                    </div>
+                </div>
+
+                <!-- ARTS & HUMANITIES -->
+                <div class="subject-card" data-category="arts">
+                    <div class="card-icon"><i class="fas fa-book-open"></i></div>
+                    <h3>English Language</h3>
+                    <span class="exam-tag">WAEC · NECO · UTME</span>
+                    <p class="description">Comprehension, grammar, essay writing, oral English &amp; literature. Core for all students.</p>
+                    <div class="topics">
+                        <span>Grammar</span><span>Comprehension</span><span>Essay</span>
+                    </div>
+                    <div class="card-footer">
+                        <span class="lessons"><i class="fas fa-video"></i> 50 lessons</span>
+                        <a href="#" class="btn btn-primary btn-small">Start</a>
+                    </div>
+                </div>
+
+                <div class="subject-card" data-category="arts">
+                    <div class="card-icon"><i class="fas fa-landmark"></i></div>
+                    <h3>History</h3>
+                    <span class="exam-tag">WAEC · NECO · UTME</span>
+                    <p class="description">Nigerian history, African empires, colonialism, world wars &amp; historiography.</p>
+                    <div class="topics">
+                        <span>Nigerian</span><span>African</span><span>World Wars</span>
+                    </div>
+                    <div class="card-footer">
+                        <span class="lessons"><i class="fas fa-video"></i> 32 lessons</span>
+                        <a href="#" class="btn btn-primary btn-small">Start</a>
+                    </div>
+                </div>
+
+                <div class="subject-card" data-category="arts">
+                    <div class="card-icon"><i class="fas fa-globe-africa"></i></div>
+                    <h3>Geography</h3>
+                    <span class="exam-tag">WAEC · NECO · UTME</span>
+                    <p class="description">Physical geography, human geography, map reading, climate &amp; regional planning.</p>
+                    <div class="topics">
+                        <span>Physical</span><span>Human</span><span>Map work</span>
+                    </div>
+                    <div class="card-footer">
+                        <span class="lessons"><i class="fas fa-video"></i> 36 lessons</span>
+                        <a href="#" class="btn btn-primary btn-small">Start</a>
+                    </div>
+                </div>
+
+                <div class="subject-card" data-category="arts">
+                    <div class="card-icon"><i class="fas fa-feather-alt"></i></div>
+                    <h3>Literature in English</h3>
+                    <span class="exam-tag">WAEC · NECO · UTME</span>
+                    <p class="description">Poetry, prose, drama, African literature &amp; literary criticism.</p>
+                    <div class="topics">
+                        <span>Poetry</span><span>Prose</span><span>Drama</span>
+                    </div>
+                    <div class="card-footer">
+                        <span class="lessons"><i class="fas fa-video"></i> 38 lessons</span>
+                        <a href="#" class="btn btn-primary btn-small">Start</a>
+                    </div>
+                </div>
+
+                <!-- COMMERCIAL subjects -->
+                <div class="subject-card" data-category="commercial">
+                    <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Economics</h3>
+                    <span class="exam-tag">WAEC · NECO · UTME</span>
+                    <p class="description">Micro &amp; macroeconomics, demand/supply, market structures, fiscal policy &amp; development.</p>
+                    <div class="topics">
+                        <span>Micro</span><span>Macro</span><span>Trade</span>
+                    </div>
+                    <div class="card-footer">
+                        <span class="lessons"><i class="fas fa-video"></i> 40 lessons</span>
+                        <a href="#" class="btn btn-primary btn-small">Start</a>
+                    </div>
+                </div>
+
+                <div class="subject-card" data-category="commercial">
+                    <div class="card-icon"><i class="fas fa-handshake"></i></div>
+                    <h3>Commerce</h3>
+                    <span class="exam-tag">WAEC · NECO · UTME</span>
+                    <p class="description">Trade, business organizations, marketing, finance, insurance &amp; e-commerce.</p>
+                    <div class="topics">
+                        <span>Trade</span><span>Marketing</span><span>Finance</span>
+                    </div>
+                    <div class="card-footer">
+                        <span class="lessons"><i class="fas fa-video"></i> 34 lessons</span>
+                        <a href="#" class="btn btn-primary btn-small">Start</a>
+                    </div>
+                </div>
+
+                <div class="subject-card" data-category="commercial">
+                    <div class="card-icon"><i class="fas fa-calculator"></i></div>
+                    <h3>Accounting</h3>
+                    <span class="exam-tag">WAEC · NECO · UTME</span>
+                    <p class="description">Financial accounting, balance sheets, cash flow, partnership &amp; company accounts.</p>
+                    <div class="topics">
+                        <span>Financial</span><span>Balance sheet</span><span>Cash flow</span>
+                    </div>
+                    <div class="card-footer">
+                        <span class="lessons"><i class="fas fa-video"></i> 38 lessons</span>
+                        <a href="#" class="btn btn-primary btn-small">Start</a>
+                    </div>
+                </div>
+
+                <!-- GENERAL subjects (cross-cutting) -->
+                <div class="subject-card" data-category="general">
+                    <div class="card-icon"><i class="fas fa-lightbulb"></i></div>
+                    <h3>General Paper</h3>
+                    <span class="exam-tag">UTME · Post-UTME</span>
+                    <p class="description">Current affairs, logical reasoning, verbal &amp; quantitative aptitude. Essential for all UTME candidates.</p>
+                    <div class="topics">
+                        <span>Current affairs</span><span>Reasoning</span><span>Aptitude</span>
+                    </div>
+                    <div class="card-footer">
+                        <span class="lessons"><i class="fas fa-video"></i> 25 lessons</span>
+                        <a href="#" class="btn btn-primary btn-small">Start</a>
+                    </div>
+                </div>
+
+                <div class="subject-card" data-category="general">
+                    <div class="card-icon"><i class="fas fa-database"></i></div>
+                    <h3>Data Processing</h3>
+                    <span class="exam-tag">WAEC · NECO · UTME</span>
+                    <p class="description">Spreadsheets, databases, data analysis, information systems &amp; ICT.</p>
+                    <div class="topics">
+                        <span>Excel</span><span>Databases</span><span>Analysis</span>
+                    </div>
+                    <div class="card-footer">
+                        <span class="lessons"><i class="fas fa-video"></i> 30 lessons</span>
+                        <a href="#" class="btn btn-primary btn-small">Start</a>
+                    </div>
+                </div>
+
+            </div> <!-- end subject-grid -->
+        </div>
+    </section>
+
+    <!-- ===== CTA (same as tutor) ===== -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Ace Your Exams?</h2>
+            <p>Join thousands of Nigerian students already preparing smarter.</p>
+            <a href="#" class="btn"><i class="fas fa-user-plus"></i> Create Free Account</a>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER (mirror tutor) ===== -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>ExamMaster</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Exams</h4>
+                    <ul>
+                        <li><a href="#">WAEC</a></li>
+                        <li><a href="#">NECO</a></li>
+                        <li><a href="#">UTME</a></li>
+                        <li><a href="#">Post-UTME</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Connect</h4>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-phone-alt"></i> +234 800 EXAM</a></li>
+                        <li><a href="#"><i class="fas fa-envelope"></i> hello@exammaster.ng</a></li>
+                    </ul>
+                    <div class="social">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 ExamMaster. All rights reserved.</span>
+                <span>Made with <i class="fas fa-heart" style="color:#f5b042;"></i> in Nigeria</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== FILTER JAVASCRIPT (interactive category filter) ===== -->
+    <script>
+        (function() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const subjectCards = document.querySelectorAll('.subject-card');
+
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // update active button
+                    filterButtons.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+
+                    const filter = this.dataset.filter;
+
+                    subjectCards.forEach(card => {
+                        const category = card.dataset.category;
+                        if (filter === 'all' || category === filter) {
+                            card.style.display = 'flex'; // flex because card uses flex column
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        })();
+    </script>
+
+</body>
+</html>

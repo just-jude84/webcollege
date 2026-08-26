@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🇳🇬 Nigerian Junior College • Evening Timetable</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: #eef3f8;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 28px 16px;
+    }
+
+    .card {
+      max-width: 1100px;
+      width: 100%;
+      background: white;
+      border-radius: 40px;
+      box-shadow: 0 24px 48px -16px rgba(0, 20, 40, 0.30);
+      padding: 28px 32px 36px;
+      transition: 0.2s;
+    }
+
+    /* header */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      border-bottom: 2px solid #eaf0f7;
+      padding-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand i {
+      font-size: 2.2rem;
+      color: #0b3b5c;
+    }
+
+    .brand h1 {
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: #0b2a44;
+      letter-spacing: -0.3px;
+    }
+
+    .brand h1 small {
+      font-weight: 400;
+      font-size: 1rem;
+      color: #3f6183;
+      margin-left: 8px;
+    }
+
+    .badge-evening {
+      background: #1c3f5e;
+      padding: 8px 24px;
+      border-radius: 60px;
+      color: white;
+      font-weight: 500;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 6px 12px rgba(0,20,30,0.1);
+    }
+
+    .badge-evening i {
+      color: #fbbf24;
+    }
+
+    /* title row */
+    .sub-title {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 20px;
+    }
+
+    .sub-title h2 {
+      font-weight: 600;
+      font-size: 1.5rem;
+      color: #0b2a44;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sub-title h2 i {
+      color: #d97706;
+    }
+
+    .term-tag {
+      background: #e7edf6;
+      padding: 6px 18px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #1f4465;
+    }
+
+    /* timetable wrapper */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 24px;
+      border: 1px solid #dfe8f2;
+      background: #fbfdff;
+      margin: 6px 0 18px;
+    }
+
+    .timetable {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+      min-width: 680px;
+    }
+
+    .timetable th {
+      background: #e2ebf5;
+      color: #0b2a44;
+      font-weight: 600;
+      padding: 16px 14px;
+      text-align: left;
+      border-bottom: 2px solid #c9d8e9;
+      white-space: nowrap;
+    }
+
+    .timetable td {
+      padding: 14px 14px;
+      border-bottom: 1px solid #e2eaf2;
+      vertical-align: middle;
+    }
+
+    .timetable tr:last-child td {
+      border-bottom: none;
+    }
+
+    .time-col {
+      font-weight: 600;
+      color: #0b3b5c;
+      background: #f5f9ff;
+      white-space: nowrap;
+    }
+
+    .time-col i {
+      margin-right: 8px;
+      color: #d97706;
+      width: 18px;
+    }
+
+    .subject-col {
+      font-weight: 500;
+      color: #1e293b;
+    }
+
+    .subject-col i {
+      width: 28px;
+      text-align: center;
+      color: #b45309;
+      margin-right: 8px;
+    }
+
+    .teacher-col {
+      color: #3e5e7e;
+      font-size: 0.85rem;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #e5edf6;
+      padding: 2px 14px;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #1a3f62;
+      letter-spacing: 0.2px;
+      margin-left: 4px;
+    }
+
+    .tag.crs {
+      background: #ddd6f3;
+      color: #3b2b6b;
+    }
+
+    .tag.is {
+      background: #d5efe4;
+      color: #0c6b4a;
+    }
+
+    .tag.elective {
+      background: #fce8d5;
+      color: #8b4f1a;
+    }
+
+    .break-row td {
+      background: #eef5fc;
+      font-weight: 500;
+      color: #1e4a6b;
+      padding: 10px 14px;
+      letter-spacing: 0.3px;
+    }
+
+    .break-row i {
+      margin-right: 12px;
+      color: #d97706;
+    }
+
+    /* extra row note */
+    .note-row td {
+      padding: 8px 14px;
+      font-size: 0.8rem;
+      color: #3f6183;
+      background: #f7faff;
+    }
+
+    .note-row i {
+      color: #d97706;
+      margin-right: 8px;
+    }
+
+    /* footer actions */
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 26px;
+      gap: 18px;
+    }
+
+    .info-chips {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      background: #eaf0f7;
+      padding: 6px 18px;
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: #1f3e5c;
+    }
+
+    .chip i {
+      color: #d97706;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn {
+      background: white;
+      border: 1px solid #cbdae9;
+      padding: 8px 20px;
+      border-radius: 60px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: #0b2a44;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: default;
+      transition: 0.1s;
+    }
+
+    .btn-primary {
+      background: #0b2a44;
+      border-color: #0b2a44;
+      color: white;
+    }
+
+    .btn-primary i {
+      color: #fbbf24;
+    }
+
+    .btn-outline {
+      background: transparent;
+    }
+
+    /* responsive */
+    @media (max-width: 700px) {
+      .card { padding: 20px 16px; }
+      .header { flex-direction: column; align-items: start; gap: 14px; }
+      .brand h1 { font-size: 1.4rem; }
+      .badge-evening { font-size: 0.8rem; padding: 6px 16px; }
+      .sub-title h2 { font-size: 1.2rem; }
+      .footer-actions { flex-direction: column; align-items: start; }
+      .btn-group { width: 100%; justify-content: flex-start; }
+    }
+
+    @media (max-width: 480px) {
+      .timetable td, .timetable th { padding: 10px 6px; font-size: 0.8rem; }
+      .time-col i { margin-right: 4px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <!-- header -->
+  <div class="header">
+    <div class="brand">
+      <i class="fas fa-university"></i>
+      <h1>WEB COLLEGE <small>Nigeria</small></h1>
+    </div>
+    <div class="badge-evening">
+      
+      <i class="fas fa-moon"> </i> EVENING SESSION • 5:00 PM – 8:30 PM
+    </div>
+  </div>
+
+  <!-- title -->
+  <div class="sub-title">
+    <h2><i class="fas fa-calendar-alt"></i> JSS Timetable</h2>
+    <span class="term-tag"><i class="far fa-clock"></i> First Term 2025/2026</span>
+  </div>
+
+  <!-- timetable -->
+  <div class="table-wrap">
+    <table class="timetable">
+      <thead>
+        <tr>
+          <th style="width: 18%;">Time</th>
+          <th style="width: 38%;">Subject</th>
+          <th style="width: 30%;">Teacher / Notes</th>
+          <th style="width: 14%;">Period</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- 5:00pm – 5:40pm -->
+        <tr>
+          <td class="time-col"><i class="far fa-clock"></i> 5:00 – 5:40</td>
+          <td class="subject-col"><i class="fas fa-book-open"></i> JSS1 AGR SCI</td>
+          <td class="teacher-col">Mr. Pressby Bartam • Grammar & Lit.</td>
+          <td><span class="tag">1</span></td>
+        </tr>
+
+        <!-- 5:00pm – 5:40pm -->
+        <tr>
+          <td class="time-col"><i class="far fa-clock"></i></td>
+          <td class="subject-col"><i class="fas fa-calculator"></i>JSS2  H. ECONS</td>
+          <td class="teacher-col">Mr. Jude Imonitie  • Algebra / Geometry</td>
+          <td><span class="tag">2</span></td>
+        </tr>
+
+        <!-- 5:00pm – 5:40pm -->
+        <tr>
+          <td class="time-col"><i class="far fa-clock"></i> </td>
+          <td class="subject-col"><i class="fas fa-flask"></i>JSS3 MATHS</td>
+          <td class="teacher-col">Mr. Abolarin Sunday • Physics/Chem foundations</td>
+          <td><span class="tag">3</span></td>
+        </tr>
+
+	
+
+	<!-- 5:45pm – 6:25pm -->
+        <tr>
+          <td class="time-col"><i class="far fa-clock"></i> 5:45 – 6:25</td>
+          <td class="subject-col"><i class="fas fa-book-open"></i> JSS1 H.ECONS</td>
+          <td class="teacher-col">Mr. Ouleke  .</td>
+          <td><span class="tag">1</span></td>
+        </tr>
+
+        <!-- 5:45pm – 6:25pm -->
+        <tr>
+          <td class="time-col"><i class="far fa-clock"></i></td>
+          <td class="subject-col"><i class="fas fa-calculator"></i>JSS2 MATHS </td>
+          <td class="teacher-col">Mr. Okafor </td>
+          <td><span class="tag">2</span></td>
+        </tr>
+
+        <!-- 5:45pm – 6:25pm -->
+        <tr>
+          <td class="time-col"><i class="far fa-clock"></i> </td>
+          <td class="subject-col"><i class="fas fa-flask"></i>JSS3  ENGLISH</td>
+          <td class="teacher-col">Mrs. Ekaete </td>
+          <td><span class="tag">3</span></td>
+        </tr>
+
+
+	<!-- 6:30m – 7:10pm -->
+        <tr>
+          <td class="time-col"><i class="far fa-clock"></i> 6:30m – 7:10pm</td>
+          <td class="subject-col"><i class="fas fa-book-open"></i> JSS1  Social Studies</td>
+          <td class="teacher-col">Mr. Ouleke  .</td>
+          <td><span class="tag">1</span></td>
+        </tr>
+
+        <!-- 5:45pm – 6:25pm -->
+        <tr>
+          <td class="time-col"><i class="far fa-clock"></i></td>
+          <td class="subject-col"><i class="fas fa-calculator"></i>JSS2  Basic Technology </td>
+          <td class="teacher-col">Mr. Okafor </td>
+          <td><span class="tag">2</span></td>
+        </tr>
+
+        <!-- 5:45pm – 6:25pm -->
+        <tr>
+          <td class="time-col"><i class="far fa-clock"></i> </td>
+          <td class="subject-col"><i class="fas fa-flask"></i>JSS3  Business Studies</td>
+          <td class="teacher-col">Mrs. Ekaete </td>
+          <td><span class="tag">3</span></td>
+        </tr>
+
+
+        <!-- BREAK 6:30 – 7:00 -->
+        <tr class="break-row">
+          <td colspan="4"><i class="fas fa-mug-hot"></i> Short Break • 6:30 – 7:00</td>
+        </tr>
+
+        <!-- 7:20 – 8:00 -->
+        <tr>
+          <td class="time-col"><i class="far fa-clock"></i> 7:20 – 8:00</td>
+          <td class="subject-col"><i class="fas fa-dumbbell"></i> Physical & Health Education</td>
+          <td class="teacher-col">Coach Ibrahim • Fitness & Health</td>
+          <td><span class="tag">4</span></td>
+        </tr>
+
+        <!-- 8:05 – 8:30 (short period) -->
+        <tr>
+          <td class="time-col"><i class="far fa-clock"></i> 8:05 – 8:30</td>
+          <td class="subject-col">
+            <i class="fas fa-cross"></i> CRS <span class="tag crs">CRS</span> 
+            <span style="color:#6b4f8a; font-size:0.75rem; margin:0 2px;">/</span> 
+            <span class="tag is">IS</span>
+            <span style="margin-left:6px; font-size:0.8rem; color:#3a5d7a;">(rotation)</span>
+          </td>
+          <td class="teacher-col">Rev. John / Ust. Ahmed</td>
+          <td><span class="tag">5</span></td>
+        </tr>
+
+        <!-- additional row: Nigerian History (moved to fit evening) -->
+        <tr>
+          <td class="time-col"><i class="far fa-clock"></i> <span style="opacity:0.7;">(alternate)</span></td>
+          <td class="subject-col"><i class="fas fa-flag"></i> Nigerian History</td>
+          <td class="teacher-col">Dr. Nnamdi • (rotates with CRS/IS)</td>
+          <td><span class="tag elective">elective</span></td>
+        </tr>
+
+        <!-- Social & Citizenship + CCA combined in evening slot -->
+        <tr>
+          <td class="time-col"><i class="far fa-clock"></i> 8:05 – 8:30 <span style="font-weight:400; font-size:0.7rem; opacity:0.7;">(split)</span></td>
+          <td class="subject-col">
+            <i class="fas fa-users"></i> Social & Citizenship <span style="margin:0 4px;">•</span> 
+            <i class="fas fa-palette"></i> CCA
+          </td>
+          <td class="teacher-col">Mrs. Okonkwo &amp; Mr. Bamidele</td>
+          <td><span class="tag">6</span></td>
+        </tr>
+
+        <!-- note row: explain evening structure -->
+        <tr class="note-row">
+          <td colspan="4">
+            <i class="fas fa-info-circle"></i> 
+            <strong>Evening session (5pm – 8:30pm):</strong> 
+            CRS/IS, Nigerian History, Social &amp; Citizenship, and CCA are arranged in a rotational block 
+            due to time constraints. Full coverage over the week.
+          </td>
+        </tr>
+
+        <!-- extra: Digital Technologies integrated -->
+        <tr>
+          <td class="time-col"><i class="far fa-clock"></i> <span style="opacity:0.7;">(Fri only)</span></td>
+          <td class="subject-col"><i class="fas fa-laptop"></i> Digital Technologies</td>
+          <td class="teacher-col">Mr. Chukwu • ICT lab (Fri 6:30–7:10)</td>
+          <td><span class="tag">elective</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- footer / extra info -->
+  <div class="footer-actions">
+    <div class="info-chips">
+      <span class="chip"><i class="fas fa-clock"></i> 5 periods + break</span>
+      <span class="chip"><i class="fas fa-calendar-week"></i> Mon–Fri • 5pm–8:30pm</span>
+      <span class="chip"><i class="fas fa-rotate"></i> Rotational subjects</span>
+    </div>
+    <div class="btn-group">
+      <span class="btn btn-outline"><i class="fas fa-print"></i> Print</span>
+      <span class="btn btn-primary"><i class="fas fa-download"></i><a href="tutor.html">Home</a></span>
+    </div>
+  </div>
+
+  <!-- subtle footer note -->
+  <div style="margin-top: 20px; padding-top: 14px; border-top: 1px solid #e2eaf2; display: flex; flex-wrap: wrap; justify-content: space-between; color: #4d688b; font-size: 0.8rem;">
+    <span><i class="fas fa-school" style="color:#d97706;"></i> TL Online • Nigerian Junior College Evening Session</span>
+    <span><i class="far fa-calendar-alt"></i> Timetable v2.2 • updated for evening stream</span>
+  </div>
+</div>
+
+</body>
+</html>
